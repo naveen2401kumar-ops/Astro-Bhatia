@@ -1,0 +1,77 @@
+/* ===== Base & Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root,
+[data-theme='dark'] {
+  /* Night mode - mystic, elegant theme */
+  --color-bg: #0f0f14;
+  --color-bg-card: #18181f;
+  --color-bg-input: #22222c;
+  --color-text: #e8e6e3;
+  --color-text-muted: #9a9a9f;
+  --color-accent-mulank: #c9a227;
+  --color-accent-bhagyank: #8b5cf6;
+  --color-border: #2a2a35;
+  --color-error: #ef4444;
+  --color-success: #22c55e;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+[data-theme='light'] {
+  /* Day mode - warm, light theme */
+  --color-bg: #f5f3ef;
+  --color-bg-card: #ffffff;
+  --color-bg-input: #ebe8e4;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5c5c5e;
+  --color-accent-mulank: #b8860b;
+  --color-accent-bhagyank: #6d28d9;
+  --color-border: #d4d0c8;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle gradient background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201, 162, 39, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(139, 92, 246, 0.06), transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+[data-theme='light'] body::before {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(184, 134, 11, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(109, 40, 217, 0.08), transparent);
+}
+
+#root {
+  min-height: 100vh;
+}
